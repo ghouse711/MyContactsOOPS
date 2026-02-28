@@ -6,7 +6,7 @@ public class Person implements Contact{
 	private String name;
 	private String phone;
 	private String email;
-	private static String type = "organization";
+	private static String type = "person";
 	
 	
 	public Person(String name, String phone, String email) {

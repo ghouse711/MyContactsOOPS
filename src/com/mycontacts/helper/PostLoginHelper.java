@@ -130,7 +130,8 @@ public class PostLoginHelper {
 			System.out.println("Choose a number to proceed further\n" 
 					+ "1. View Contacts\n"
 					+ "2. Add Contact\n"
-					+ "3. Delete Contact\n" 
+					+ "3. Delete Contact\n"
+					+ "4. Modify Contact\n" 
 					+ "3. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
@@ -153,6 +154,22 @@ public class PostLoginHelper {
 				}
 				
 			} 
+			else if(thirdChoice.equals("4")) {
+				userProfile.displayContacts();
+				System.out.println("Choose a contact (number): ");
+				int idx = sc.nextInt() -1;
+				System.out.println("Choose a field to modify: \n"
+						+ "1. Name\n"
+						+ "2. Phone\n"
+						+ "3. Email");
+				int field = sc.nextInt() -1;
+				sc.nextLine();
+				System.out.println("Enter the new value: ");
+				String value = sc.nextLine();
+				if(field<4 && field >0) {
+					userProfile.modifyContact(idx, field, value);
+				}
+			}
 			else break;
 		}
 		

@@ -23,9 +23,11 @@ import java.io.*;
  * OOP Concepts: Contact class hierarchy (Person, Organization), composition (Contact has PhoneNumber, Email objects)
  * Description: User views complete information of a specific contact.
  * OOP Concepts: Getter methods, toString() override for display formatting
+ * OOP Concepts: Setter methods with validation, copy constructor for creating modified versions
+ * Design Patterns: Command Pattern for undo/redo functionality, Memento Pattern for state preservation
  * 
  * @author Developer
- * @version 4.0
+ * @version 6.0
  */
 
 

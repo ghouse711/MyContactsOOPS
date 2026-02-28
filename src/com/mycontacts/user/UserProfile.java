@@ -73,7 +73,9 @@ public class UserProfile{
 	}
 	public String contactsToString() {
 		String res = "";
+		int num = 0;
 		for(Contact con: contactList) {
+			res += "(" + (num+1) +")\n";
 			res += con.toString();
 			res += "\n";
 		}
@@ -82,5 +84,12 @@ public class UserProfile{
 	
 	public void addContact(Contact contact) {
 		contactList.add(contact);
+	}
+	
+	public void modifyContact(int idx, int field, String value) {
+		if(idx<0 || idx >= contactList.size()) {System.out.println("Invalid value\n"); return;}
+		if(field ==0) contactList.get(idx).setName(value);
+		else if(field ==1) contactList.get(idx).setPhone(value);
+		else contactList.get(idx).setEmail(value);
 	}
 }
