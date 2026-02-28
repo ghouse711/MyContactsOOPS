@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
-import com.mycontacts.contacts.ContactsList;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;

@@ -4,7 +4,8 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
-import com.mycontacts.contacts.ContactsList;
+import com.mycontacts.contacts.Organization;
+import com.mycontacts.contacts.Person;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
@@ -136,6 +137,21 @@ public class PostLoginHelper {
 				userProfile.displayContacts();
 			} 
 			else if (thirdChoice.equals("2")) {
+				System.out.println("Enter the name of the new Contact: ");
+				String name = sc.nextLine();
+				System.out.println("Enter the email of the new Contact: ");
+				String email = sc.nextLine();
+				System.out.println("Enter the phone number of the new Contact: ");
+				String phone = sc.nextLine();
+				System.out.println("Enter the type of the new Contact: ");
+				String type = sc.nextLine().toLowerCase();
+				if(type.equals("organization")) {
+					userProfile.addContact(new Organization(name, phone, email));
+				}
+				else {
+					userProfile.addContact(new Person(name, phone, email));
+				}
+				
 			} 
 			else break;
 		}

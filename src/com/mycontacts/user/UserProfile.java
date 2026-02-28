@@ -79,4 +79,8 @@ public class UserProfile{
 		}
 		return res;
 	}
+	
+	public void addContact(Contact contact) {
+		contactList.add(contact);
+	}
 }

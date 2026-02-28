@@ -4,7 +4,6 @@ import java.util.*;
 import com.mycontacts.helper.LoginHelper;
 import com.mycontacts.helper.PostLoginHelper;
 import com.mycontacts.helper.RegistrationHelper;
-import com.mycontacts.helper.UserList;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 
@@ -22,7 +21,9 @@ import java.io.*;
  * OOP Concepts: User class with setter methods, validation encapsulated in methods
  * Description: User adds a new contact with name, phone numbers, email addresses, and optional fields.
  * OOP Concepts: Contact class hierarchy (Person, Organization), composition (Contact has PhoneNumber, Email objects)
-
+ * Description: User views complete information of a specific contact.
+ * OOP Concepts: Getter methods, toString() override for display formatting
+ * 
  * @author Developer
  * @version 4.0
  */
