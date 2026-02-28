@@ -1,0 +1,45 @@
+package com.mycontacts.helper;
+
+import java.util.Scanner;
+
+import com.mycontacts.user.UserProfile;
+import com.mycontacts.validation.EmailValidator;
+import com.mycontacts.validation.PasswordValidator;
+import com.mycontacts.validation.PhoneValidator;
+
+// Handles Registration flow
+
+public class RegistrationHelper {
+	public static UserProfile handleRegistration(Scanner sc) {
+		System.out.println();
+		
+		System.out.println("Enter your name: ");
+		String name = sc.nextLine();
+		
+		System.out.println("Enter your email: ");
+		String email = sc.nextLine();
+		if(!EmailValidator.checkEmail(email)) {
+			System.out.println("Ensure correct format for email"); 
+			return null;
+		}
+		
+		System.out.println("Enter your phone: ");
+		String phone = sc.nextLine();
+		if(!PhoneValidator.checkPhone(phone)) {
+			System.out.println("Ensure correct format for phone number"); 
+			return null;
+		}
+		
+		System.out.println("Enter your password: ");
+		String password = sc.nextLine();
+		if(!PasswordValidator.validatePassword(password)) {
+			System.out.println("Password length must be of minimum 8 characters");
+			return null;
+		}
+		
+		
+		UserProfile userProfile = new UserProfile(email, name, phone, password);
+		
+		return userProfile;
+	}
+}

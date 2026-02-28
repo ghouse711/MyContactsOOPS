@@ -1,0 +1,55 @@
+package com.mycontacts.main;
+import java.util.*;
+
+import com.mycontacts.helper.LoginHelper;
+import com.mycontacts.helper.RegistrationHelper;
+import com.mycontacts.user.UserProfile;
+
+import java.io.*;
+
+/**
+ * MyContactsApp
+ * Main entry point. Handles the interactive menu loop.
+ * 
+ * Description: User creates an account with email, password, and profile information.
+ * OOP Concepts: User class with encapsulation (private fields), validation logic, password hashing
+ * 
+ * @author Developer
+ * version 1.0
+ */
+
+public class Main {
+	public static void main(String args[]) {
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("============================");
+		System.out.println("WELCOME TO MYCONTACTS APP!!");
+		System.out.println("============================");
+		System.out.println();
+		
+		while(true) {
+			
+			System.out.println("Choose a number to proceed further\n"
+					+ "1. Register\n"
+					+ "2. Login\n"
+					+ "3. Exit");
+			
+			String firstChoice = sc.nextLine();
+			
+			if(firstChoice.equals("1")) {
+				UserProfile userProfile = RegistrationHelper.handleRegistration(sc);
+				if(userProfile == null) continue;
+				System.out.println("Account created successfully!!");
+				
+			}
+			
+			else if(firstChoice.equals("2")) {
+				LoginHelper.handleLogin(sc);
+			}
+			
+			else break;
+		}
+		
+		
+	}
+}
