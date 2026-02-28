@@ -2,7 +2,9 @@ package com.mycontacts.helper;
 
 import java.util.Scanner;
 
+import com.mycontacts.auth.PasswordHasher;
 import com.mycontacts.user.UserProfile;
+import com.mycontacts.validation.AccountValidator;
 import com.mycontacts.validation.EmailValidator;
 import com.mycontacts.validation.PasswordValidator;
 import com.mycontacts.validation.PhoneValidator;
@@ -37,9 +39,12 @@ public class RegistrationHelper {
 			return null;
 		}
 		
+		System.out.println("Enter account type: ");
+		String accType = sc.nextLine();
+		accType = AccountValidator.validateAccount(accType);
 		
-		UserProfile userProfile = new UserProfile(email, name, phone, password);
-		
+		UserProfile userProfile = new UserProfile(email, name, phone, PasswordHasher.hashPassword(password), accType);
+		UserList.addUser(email, userProfile);
 		return userProfile;
 	}
 }

@@ -9,14 +9,17 @@ import java.io.*;
 
 /**
  * MyContactsApp
- * Main entry point. Handles the interactive menu loop.
+ * Main entry point. Handles the interactive menu loop and managing user sessions.
  * 
  * Description: User creates an account with email, password, and profile information.
  * OOP Concepts: User class with encapsulation (private fields), validation logic, password hashing
+ * Description: User logs in with credentials to access their contact list.
+ * OOP Concepts: Authentication interface, concrete implementations (BasicAuth, OAuth), polymorphism
  * 
  * @author Developer
- * version 1.0
+ * @version 2.0
  */
+
 
 public class Main {
 	public static void main(String args[]) {
@@ -44,7 +47,9 @@ public class Main {
 			}
 			
 			else if(firstChoice.equals("2")) {
-				LoginHelper.handleLogin(sc);
+				UserProfile userProfile = LoginHelper.handleLogin(sc);
+				if(userProfile == null) continue;
+				System.out.println("Logged in successfully");
 			}
 			
 			else break;

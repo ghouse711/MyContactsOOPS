@@ -2,8 +2,25 @@ package com.mycontacts.helper;
 
 import java.util.Scanner;
 
+import com.mycontacts.user.UserProfile;
+
+// Handles user login flow
+
 public class LoginHelper {
-	public static void handleLogin(Scanner sc) {
-		return;
+	public static UserProfile handleLogin(Scanner sc) {
+		System.out.println();
+		
+		System.out.println("Enter your email: ");
+		String email = sc.nextLine();
+		
+		System.out.println("Enter your password: ");
+		String password = sc.nextLine();
+		
+		UserProfile userProfile = UserList.checkAndGetUser(email, password);
+		if(userProfile == null) System.out.println("Check credentials");
+		return userProfile;
+		
+		
+		
 	}
 }
