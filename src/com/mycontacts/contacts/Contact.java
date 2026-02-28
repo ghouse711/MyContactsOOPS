@@ -1,0 +1,17 @@
+package com.mycontacts.contacts;
+
+// Interface for contact types
+
+public interface Contact {
+	public void setPhone(String phone);
+	public void setEmail(String email);
+	public void setName(String name);
+	
+	public String getPhone();
+	public String getEmail();
+	public String getName();
+	public String getType();
+	
+	public String toString();
+	
+}

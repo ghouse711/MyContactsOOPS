@@ -1,5 +1,9 @@
 package com.mycontacts.user;
 
-public class PremiumUser implements User{
+public class PremiumUser{
+
+	public static int getContactLimit() {
+		return 500;
+	}
 
 }

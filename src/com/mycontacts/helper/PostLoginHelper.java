@@ -1,8 +1,11 @@
 package com.mycontacts.helper;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.contacts.ContactsList;
+import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
 import com.mycontacts.validation.EmailValidator;
@@ -12,7 +15,7 @@ import com.mycontacts.validation.PhoneValidator;
 // Handles application flow for logged in users
 
 public class PostLoginHelper {
-	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) {
+	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) throws IOException {
 		System.out.println();
 		
 		while(true) {
@@ -35,7 +38,7 @@ public class PostLoginHelper {
 		
 	}
 	
-	public static void profileOperator(UserProfile userProfile, Scanner sc) {
+	public static void profileOperator(UserProfile userProfile, Scanner sc) throws IOException {
 		while (true) {
 			System.out.println();
 			System.out.println("Choose a number to proceed further\n" 
@@ -59,6 +62,7 @@ public class PostLoginHelper {
 					System.out.println("Enter the new name: ");
 					String newName = sc.nextLine();
 					userProfile.setName(newName);
+					UserRepository.rewriteUsersFile();
 					System.out.println("Name updated Sucessfully!!");
 				}
 				else if(fourthChoice.equals("2")) {
@@ -69,6 +73,7 @@ public class PostLoginHelper {
 						UserList.removeUser(oldEmail);
 						userProfile.setEmail(newEmail);
 						UserList.addUser(newEmail, userProfile);
+						UserRepository.rewriteUsersFile();
 						System.out.println("Email updated sucessfully");
 					}
 					else {
@@ -81,6 +86,7 @@ public class PostLoginHelper {
 					String newPhone = sc.nextLine();
 					if(PhoneValidator.checkPhone(newPhone)) {
 						userProfile.setPhone(newPhone);
+						UserRepository.rewriteUsersFile();
 						System.out.println("Phone updated sucessfully");
 					}
 					else {
@@ -91,6 +97,7 @@ public class PostLoginHelper {
 					System.out.println("Enter the new account type: ");
 					String newAccType = sc.nextLine();
 					userProfile.setAccType(AccountValidator.validateAccount(newAccType));
+					UserRepository.rewriteUsersFile();
 					System.out.println("Account type updated successfully");
 				}
 				else if(fourthChoice.equals("5")) {
@@ -101,6 +108,7 @@ public class PostLoginHelper {
 					if(!newPassword.equals(newPassword2)) System.out.println("Passwords do not match");
 					else if(PasswordValidator.validatePassword(newPassword)) {
 						userProfile.setPasswordHash(PasswordHasher.hashPassword(newPassword));
+						UserRepository.rewriteUsersFile();
 						System.out.println("Password Updated Sucessfully");
 					}
 					else {
@@ -120,10 +128,12 @@ public class PostLoginHelper {
 		while (true) {
 			System.out.println("Choose a number to proceed further\n" 
 					+ "1. View Contacts\n"
-					+ "2. Edit Contacts Info\n" 
+					+ "2. Add Contact\n"
+					+ "3. Delete Contact\n" 
 					+ "3. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
+				userProfile.displayContacts();
 			} 
 			else if (thirdChoice.equals("2")) {
 			} 

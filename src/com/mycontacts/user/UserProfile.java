@@ -1,6 +1,9 @@
 package com.mycontacts.user;
 
-import com.mycontacts.auth.PasswordHasher;
+import java.util.ArrayList;
+import java.util.UUID;
+
+import com.mycontacts.contacts.Contact;
 
 //User Profile with email, name, phone and password
 
@@ -10,6 +13,8 @@ public class UserProfile{
 	private String phone;
 	private String passwordHash;
 	private String accType;
+	private String userId;
+	private ArrayList<Contact> contactList; // Added to store contacts
 	
 	public UserProfile(String email, String name, String phone, String passwordHash, String accType) {
 		
@@ -18,32 +23,42 @@ public class UserProfile{
 		this.phone = phone;
 		this.passwordHash = passwordHash;
 		this.accType = accType;
+		this.userId = UUID.randomUUID().toString(); 
+		this.contactList = new ArrayList<>((accType.equals("free") ? FreeUser.getContactLimit() : PremiumUser.getContactLimit()));
 		
+	}
+	public UserProfile(String email, String name, String phone, String passwordHash, String accType, String userId) {
+		
+		this.email = email;
+		this.name = name;
+		this.phone = phone;
+		this.passwordHash = passwordHash;
+		this.accType = accType;
+		this.userId = userId;
+		this.contactList = new ArrayList<>((accType.equals("free") ? FreeUser.getContactLimit() : PremiumUser.getContactLimit()));
 	}
 	
 	public String getPasswordHash() {return passwordHash;}
 	
 	public String getEmail() {return email;}
+	
+	public String getUserId() {return userId;}
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
+	public String getName() {return name;}
+	
+	public String getPhone() {return phone;}
+	
+	public String getAccType() {return accType;}
+	
+	public void setEmail(String email) {this.email = email;}
 
-	public void setName(String name) {
-		this.name = name;
-	}
+	public void setName(String name) {this.name = name;}
 
-	public void setPhone(String phone) {
-		this.phone = phone;
-	}
+	public void setPhone(String phone) {this.phone = phone;}
 
-	public void setPasswordHash(String passwordHash) {
-		this.passwordHash = passwordHash;
-	}
+	public void setPasswordHash(String passwordHash) {this.passwordHash = passwordHash;}
 
-	public void setAccType(String accType) {
-		this.accType = accType;
-	}
+	public void setAccType(String accType) {this.accType = accType;}
 
 	@Override
 	public String toString() {
@@ -51,5 +66,17 @@ public class UserProfile{
 				+ "E-mail: " + email + "\n"
 				+ "Phone: " + phone + "\n"
 				+ "Account Type: " + accType + "\n";
+	}
+	public void displayContacts() {
+		System.out.println(contactsToString());
+		
+	}
+	public String contactsToString() {
+		String res = "";
+		for(Contact con: contactList) {
+			res += con.toString();
+			res += "\n";
+		}
+		return res;
 	}
 }

@@ -4,6 +4,8 @@ import java.util.*;
 import com.mycontacts.helper.LoginHelper;
 import com.mycontacts.helper.PostLoginHelper;
 import com.mycontacts.helper.RegistrationHelper;
+import com.mycontacts.helper.UserList;
+import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 
 import java.io.*;
@@ -18,20 +20,26 @@ import java.io.*;
  * OOP Concepts: Authentication interface, concrete implementations (BasicAuth, OAuth), polymorphism
  * Description: User updates profile information, changes password, or manages preferences.
  * OOP Concepts: User class with setter methods, validation encapsulated in methods
+ * Description: User adds a new contact with name, phone numbers, email addresses, and optional fields.
+ * OOP Concepts: Contact class hierarchy (Person, Organization), composition (Contact has PhoneNumber, Email objects)
 
  * @author Developer
- * @version 3.0
+ * @version 4.0
  */
 
 
 public class Main {
-	public static void main(String args[]) {
+	public static void main(String args[]) throws IOException {
 		Scanner sc = new Scanner(System.in);
 		
 		System.out.println("============================");
 		System.out.println("WELCOME TO MYCONTACTS APP!!");
 		System.out.println("============================");
 		System.out.println();
+		
+		UserRepository.usersFileToMap();
+//		System.out.println(UserList.getHashMapContents());
+		
 		
 		while(true) {
 			

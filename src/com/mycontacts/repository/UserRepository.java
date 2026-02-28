@@ -1,0 +1,94 @@
+package com.mycontacts.repository;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.mycontacts.helper.UserList;
+import com.mycontacts.user.UserProfile;
+
+import java.nio.file.*;
+
+
+public class UserRepository {
+	private static final Path rootDir = Path.of("data");
+	private static final Path usersFile = rootDir.resolve("users.txt");
+
+	public static void usersFileToMap() throws IOException {
+		if(!Files.exists(rootDir)) Files.createDirectories(rootDir);
+		if(!Files.exists(usersFile)) {
+			Files.createFile(usersFile);
+
+			try (BufferedWriter w = Files.newBufferedWriter(usersFile, StandardCharsets.UTF_8)) {
+				w.write("# userId  #  email  #  name  #  phone  #  passwordHash  #  accType");
+				w.newLine();
+			}
+
+			return;
+		}
+
+		try (BufferedReader r = Files.newBufferedReader(usersFile, StandardCharsets.UTF_8)) {
+			String line;
+			while ((line = r.readLine()) != null) {
+				if (line.isBlank() || line.startsWith("#")) continue;
+				
+				String[] p = line.split("  #  ");
+				if (p.length < 6) continue;
+				UserList.addUser(p[1], new UserProfile(p[1], p[2], p[3], p[4], p[5], p[0]));
+//				System.out.println(UserList.getHashMapContents().get(p[1]));
+			}
+		}
+
+
+	}
+
+	public static void appendToUsersFile(UserProfile userprofile) throws IOException{
+		String line = String.join("  #  ", 
+				userprofile.getUserId(), 
+				userprofile.getEmail(), 
+				userprofile.getName(), 
+				userprofile.getPhone(), 
+				userprofile.getPasswordHash(), 
+				userprofile.getAccType());
+
+
+		try (BufferedWriter w = Files.newBufferedWriter(usersFile, StandardCharsets.UTF_8,
+				StandardOpenOption.APPEND)) {
+			w.write(line);
+			w.newLine();
+		}
+
+	}
+
+	public static void rewriteUsersFile() throws IOException {
+		Path tmp = Files.createTempFile(usersFile.getParent(), "users-", ".tmp");
+		try (BufferedWriter w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
+			w.write("# userId  #  email  #  name  #  phone  #  passwordHash  #  accType");
+			w.newLine();
+			for (String email: UserList.getHashMapContents().keySet()) {
+				UserProfile userprofile = UserList.getHashMapContents().get(email);
+				if (userprofile == null) continue;
+				String line = String.join("  #  ", 
+						userprofile.getUserId(), 
+						userprofile.getEmail(), 
+						userprofile.getName(), 
+						userprofile.getPhone(), 
+						userprofile.getPasswordHash(), 
+						userprofile.getAccType());
+
+				w.write(line);
+				w.newLine();
+			}
+		}
+		Files.move(tmp, usersFile,
+				StandardCopyOption.REPLACE_EXISTING,
+				StandardCopyOption.ATOMIC_MOVE);
+
+	}
+}
+
+
+

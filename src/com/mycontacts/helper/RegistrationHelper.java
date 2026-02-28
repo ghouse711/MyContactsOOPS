@@ -1,8 +1,11 @@
 package com.mycontacts.helper;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.contacts.ContactsList;
+import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
 import com.mycontacts.validation.EmailValidator;
@@ -12,7 +15,7 @@ import com.mycontacts.validation.PhoneValidator;
 // Handles Registration flow
 
 public class RegistrationHelper {
-	public static UserProfile handleRegistration(Scanner sc) {
+	public static UserProfile handleRegistration(Scanner sc) throws IOException {
 		System.out.println();
 		
 		System.out.println("Enter your name: ");
@@ -45,6 +48,7 @@ public class RegistrationHelper {
 		
 		UserProfile userProfile = new UserProfile(email, name, phone, PasswordHasher.hashPassword(password), accType);
 		UserList.addUser(email, userProfile);
+		UserRepository.appendToUsersFile(userProfile);
 		return userProfile;
 	}
 }
