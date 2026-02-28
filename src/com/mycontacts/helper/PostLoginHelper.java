@@ -1,0 +1,134 @@
+package com.mycontacts.helper;
+
+import java.util.Scanner;
+
+import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.user.UserProfile;
+import com.mycontacts.validation.AccountValidator;
+import com.mycontacts.validation.EmailValidator;
+import com.mycontacts.validation.PasswordValidator;
+import com.mycontacts.validation.PhoneValidator;
+
+// Handles application flow for logged in users
+
+public class PostLoginHelper {
+	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) {
+		System.out.println();
+		
+		while(true) {
+			System.out.println("Choose a number to proceed further\n"
+					+ "1. Manage Profile\n"
+					+ "2. Manage Contacts\n"
+					+ "3. Logout");
+			String secondChoice = sc.nextLine();
+			if(secondChoice.equals("1")) {
+				profileOperator(userProfile, sc);
+				
+			}
+			else if(secondChoice.equals("2")) {
+				contactsOperator(userProfile, sc);
+				
+			}
+			else break;
+	
+		}
+		
+	}
+	
+	public static void profileOperator(UserProfile userProfile, Scanner sc) {
+		while (true) {
+			System.out.println();
+			System.out.println("Choose a number to proceed further\n" 
+					+ "1. View Profile Info\n"
+					+ "2. Edit Profile Info\n" 
+					+ "3. Back");
+			String thirdChoice = sc.nextLine();
+			if (thirdChoice.equals("1")) System.out.println(userProfile);
+			else if (thirdChoice.equals("2")) {
+				System.out.println();
+				System.out.println("Choose a field to modify\n"
+						+ "1. Name\n"
+						+ "2. Email\n"
+						+ "3. Phone\n"
+						+ "4. Account Type\n"
+						+ "5. Password\n"
+						+ "6. Back");
+				String fourthChoice = sc.nextLine();
+				
+				if(fourthChoice.equals("1")) {
+					System.out.println("Enter the new name: ");
+					String newName = sc.nextLine();
+					userProfile.setName(newName);
+					System.out.println("Name updated Sucessfully!!");
+				}
+				else if(fourthChoice.equals("2")) {
+					System.out.println("Enter the new E mail: ");
+					String newEmail = sc.nextLine();
+					if(EmailValidator.checkEmail(newEmail)) {
+						String oldEmail = userProfile.getEmail();
+						UserList.removeUser(oldEmail);
+						userProfile.setEmail(newEmail);
+						UserList.addUser(newEmail, userProfile);
+						System.out.println("Email updated sucessfully");
+					}
+					else {
+						System.out.println("Invalid Email");
+					}
+					
+				}
+				else if(fourthChoice.equals("3")) {
+					System.out.println("Enter the new phone number: ");
+					String newPhone = sc.nextLine();
+					if(PhoneValidator.checkPhone(newPhone)) {
+						userProfile.setPhone(newPhone);
+						System.out.println("Phone updated sucessfully");
+					}
+					else {
+						System.out.println("Invalid phone");
+					}
+				}
+				else if(fourthChoice.equals("4")) {
+					System.out.println("Enter the new account type: ");
+					String newAccType = sc.nextLine();
+					userProfile.setAccType(AccountValidator.validateAccount(newAccType));
+					System.out.println("Account type updated successfully");
+				}
+				else if(fourthChoice.equals("5")) {
+					System.out.println("Enter the new password: ");
+					String newPassword = sc.nextLine();
+					System.out.println("Enter the new password again: ");
+					String newPassword2 = sc.nextLine();
+					if(!newPassword.equals(newPassword2)) System.out.println("Passwords do not match");
+					else if(PasswordValidator.validatePassword(newPassword)) {
+						userProfile.setPasswordHash(PasswordHasher.hashPassword(newPassword));
+						System.out.println("Password Updated Sucessfully");
+					}
+					else {
+						System.out.println("Password length must be of minimum 8 characters");
+					}
+					
+				}
+				
+				
+			} 
+			else break;
+		}
+	}
+	
+	public static void contactsOperator(UserProfile userProfile, Scanner sc) {
+		System.out.println();
+		while (true) {
+			System.out.println("Choose a number to proceed further\n" 
+					+ "1. View Contacts\n"
+					+ "2. Edit Contacts Info\n" 
+					+ "3. Back");
+			String thirdChoice = sc.nextLine();
+			if (thirdChoice.equals("1")) {
+			} 
+			else if (thirdChoice.equals("2")) {
+			} 
+			else break;
+		}
+		
+	}
+}

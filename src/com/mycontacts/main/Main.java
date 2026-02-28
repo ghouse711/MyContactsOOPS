@@ -2,6 +2,7 @@ package com.mycontacts.main;
 import java.util.*;
 
 import com.mycontacts.helper.LoginHelper;
+import com.mycontacts.helper.PostLoginHelper;
 import com.mycontacts.helper.RegistrationHelper;
 import com.mycontacts.user.UserProfile;
 
@@ -15,9 +16,11 @@ import java.io.*;
  * OOP Concepts: User class with encapsulation (private fields), validation logic, password hashing
  * Description: User logs in with credentials to access their contact list.
  * OOP Concepts: Authentication interface, concrete implementations (BasicAuth, OAuth), polymorphism
- * 
+ * Description: User updates profile information, changes password, or manages preferences.
+ * OOP Concepts: User class with setter methods, validation encapsulated in methods
+
  * @author Developer
- * @version 2.0
+ * @version 3.0
  */
 
 
@@ -42,7 +45,8 @@ public class Main {
 			if(firstChoice.equals("1")) {
 				UserProfile userProfile = RegistrationHelper.handleRegistration(sc);
 				if(userProfile == null) continue;
-				System.out.println("Account created successfully!!");
+				System.out.println("Account created successfully!!\n"
+						+ "You may login again to access your profile");
 				
 			}
 			
@@ -50,6 +54,8 @@ public class Main {
 				UserProfile userProfile = LoginHelper.handleLogin(sc);
 				if(userProfile == null) continue;
 				System.out.println("Logged in successfully");
+				PostLoginHelper.handleLoggedInUser(userProfile, sc);
+				
 			}
 			
 			else break;

@@ -2,6 +2,7 @@ package com.mycontacts.helper;
 
 import java.util.Scanner;
 
+import com.mycontacts.auth.PasswordHasher;
 import com.mycontacts.user.UserProfile;
 
 // Handles user login flow
@@ -16,7 +17,7 @@ public class LoginHelper {
 		System.out.println("Enter your password: ");
 		String password = sc.nextLine();
 		
-		UserProfile userProfile = UserList.checkAndGetUser(email, password);
+		UserProfile userProfile = UserList.checkAndGetUser(email, PasswordHasher.hashPassword(password));
 		if(userProfile == null) System.out.println("Check credentials");
 		return userProfile;
 		
