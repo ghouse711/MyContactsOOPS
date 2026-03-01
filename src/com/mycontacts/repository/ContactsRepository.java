@@ -12,6 +12,7 @@ import java.nio.file.StandardOpenOption;
 import com.mycontacts.contacts.Contact;
 import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.contacts.Organization;
+import com.mycontacts.contacts.Person;
 import com.mycontacts.user.UserProfile;
 
 public class ContactsRepository {
@@ -44,7 +45,7 @@ public class ContactsRepository {
 					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5]));
 				}
 				else {
-					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5]));
+					contactOperations.addContact(new Person(p[0], p[1], p[2], p[4], p[5]));
 					
 				}
 			}

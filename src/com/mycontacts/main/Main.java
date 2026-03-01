@@ -34,9 +34,10 @@ import java.io.*;
  * SearchCriteria interface to help the same
  * User can apply multiple filters (by tag, date added etc..)
  * User can create custom tags (Family, Work, Friends) for organizing contacts.
+ * User can assign tags to contacts.
  * 
  * @author Developer
- * @version 11.0
+ * @version 12.0
  */
 
 

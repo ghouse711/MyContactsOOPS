@@ -31,6 +31,7 @@ public class ContactOperations implements SearchCriteria, ContactSorter{
 			res += "(" + (num+1) +")\n";
 			res += con.toString();
 			res += "\n";
+			num++;
 		}
 		return res;
 	}
@@ -159,6 +160,16 @@ public class ContactOperations implements SearchCriteria, ContactSorter{
 			res += contact.toString() +"\n";
 		}
 		return res;
+		
+	}
+	public void addTag(int idx, String tag) {
+		try {
+			if(idx<0 || idx>= contactList.size()) throw new InvalidContactIndexException(idx);
+			contactList.get(idx).addTag(tag);
+		}
+		catch(Exception e){
+			System.out.println(e.getMessage());
+		}
 		
 	}
 }

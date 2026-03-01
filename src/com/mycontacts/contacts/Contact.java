@@ -20,4 +20,6 @@ public interface Contact {
 	
 	public String toString();
 	
+	public void addTag(String tag);
+	
 }

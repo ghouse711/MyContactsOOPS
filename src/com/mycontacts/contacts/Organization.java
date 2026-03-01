@@ -87,6 +87,11 @@ public class Organization implements Contact{
 		String dateStr = dateAdded.format(formatter);
 		return dateStr;
 	}
+	@Override
+	public void addTag(String tag) {
+		tags.add(tag);
+		
+	}
 
 
 

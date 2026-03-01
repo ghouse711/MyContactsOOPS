@@ -232,8 +232,11 @@ public class PostLoginHelper {
 				System.out.println("Choose a contact (number): ");
 				int idx = sc.nextInt() -1;
 				System.out.println("Enter the new tag name: ");
+				sc.nextLine();
 				String tag = sc.nextLine();
 				contactOperations.addTag(idx, tag);
+				ContactsRepository.rewriteContactsFile(userProfile);
+				System.out.println("Tag added successfully");
 				
 			}
 			else break;
