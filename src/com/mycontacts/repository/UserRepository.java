@@ -26,6 +26,9 @@ public class UserRepository {
 				w.write("# userId  #  email  #  name  #  phone  #  passwordHash  #  accType");
 				w.newLine();
 			}
+			catch (Exception e){
+				System.out.println(e.getMessage());
+			}
 
 			return;
 		}
@@ -41,24 +44,29 @@ public class UserRepository {
 //				System.out.println(UserList.getHashMapContents().get(p[1]));
 			}
 		}
+		catch (Exception e){
+			System.out.println(e.getMessage());
+		}
 
 
 	}
 
-	public static void appendToUsersFile(UserProfile userprofile) throws IOException{
+	public static void appendToUsersFile(UserProfile userProfile) throws IOException{
 		String line = String.join("  #  ", 
-				userprofile.getUserId(), 
-				userprofile.getEmail(), 
-				userprofile.getName(), 
-				userprofile.getPhone(), 
-				userprofile.getPasswordHash(), 
-				userprofile.getAccType());
+				userProfile.getUserId(), 
+				userProfile.getEmail(), 
+				userProfile.getName(), 
+				userProfile.getPhone(), 
+				userProfile.getPasswordHash(), 
+				userProfile.getAccType());
 
 
 		try (BufferedWriter w = Files.newBufferedWriter(usersFile, StandardCharsets.UTF_8,
 				StandardOpenOption.APPEND)) {
 			w.write(line);
 			w.newLine();
+		}catch (Exception e){
+			System.out.println(e.getMessage());
 		}
 
 	}
@@ -82,6 +90,8 @@ public class UserRepository {
 				w.write(line);
 				w.newLine();
 			}
+		}catch (Exception e){
+			System.out.println(e.getMessage());
 		}
 		Files.move(tmp, usersFile,
 				StandardCopyOption.REPLACE_EXISTING,

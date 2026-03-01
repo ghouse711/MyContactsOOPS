@@ -27,8 +27,10 @@ import java.io.*;
  * Getter methods, toString() override for display formatting
  * Setter methods with validation, copy constructor for creating modified versions
  * User can now remove contacts
+ * User can perform operations on multiple contacts (delete, tag, export).
+ * 
  * @author Developer
- * @version 7.0
+ * @version 8.0
  */
 
 
@@ -42,8 +44,6 @@ public class Main {
 		System.out.println();
 		
 		UserRepository.usersFileToMap();
-//		System.out.println(UserList.getHashMapContents());
-		
 		
 		while(true) {
 			

@@ -1,5 +1,7 @@
 package com.mycontacts.contacts;
 
+import java.util.HashSet;
+
 // Person Contact
 
 public class Person implements Contact{
@@ -7,12 +9,25 @@ public class Person implements Contact{
 	private String phone;
 	private String email;
 	private static String type = "person";
+	private HashSet<String> tags;
 	
 	
 	public Person(String name, String phone, String email) {
 		this.name = name;
 		this.phone = phone;
 		this.email = email;
+		this.tags = new HashSet<>();
+		tags.add("person");
+	}
+	public Person(String name, String phone, String email, String tagg) {
+		this.name = name;
+		this.phone = phone;
+		this.email = email;
+		this.tags = new HashSet<>();
+		String[] tegs = tagg.split(",");
+		for(String teg: tegs) {
+			tags.add(teg);
+		}
 	}
 	
 	public String getName() {
@@ -46,7 +61,13 @@ public class Person implements Contact{
 		return "Name: " + name +"\n"
 				+ "Phone: " + phone + "\n"
 				+ "Email: " + email + "\n"
-				+ "Type: " + type + "\n"; 
+				+ "Type: " + type + "\n"
+				+ "Tags: " + this.getTags()+"\n"; 
+	}
+	@Override
+	public String getTags() {
+	    if (tags == null || tags.isEmpty()) return "";
+	    return String.join(",", tags);
 	}
 
 

@@ -1,11 +1,14 @@
 package com.mycontacts.contacts;
 
+import java.util.HashSet;
+
 // Organization contact
 
 public class Organization implements Contact{
 	private String name;
 	private String phone;
 	private String email;
+	private HashSet<String> tags;
 	private static String type = "organization";
 	
 	
@@ -13,7 +16,19 @@ public class Organization implements Contact{
 		this.name = name;
 		this.phone = phone;
 		this.email = email;
+		this.tags = new HashSet<>();
+		tags.add("organization");
 		
+	}
+	public Organization(String name, String phone, String email, String tagg) {
+		this.name = name;
+		this.phone = phone;
+		this.email = email;
+		this.tags = new HashSet<>();
+		String[] tegs = tagg.split(",");
+		for(String teg: tegs) {
+			tags.add(teg);
+		}
 	}
 	
 	public String getName() {
@@ -46,7 +61,14 @@ public class Organization implements Contact{
 		return "Name: " + name +"\n"
 				+ "Phone: " + phone + "\n"
 				+ "Email: " + email + "\n"
-				+ "Type: " + type + "\n"; 
+				+ "Type: " + type + "\n"
+				+ "Tags: " + this.getTags()+"\n";
+	}
+
+	@Override
+	public String getTags() {
+	    if (tags == null || tags.isEmpty()) return "";
+	    return String.join(",", tags);
 	}
 
 

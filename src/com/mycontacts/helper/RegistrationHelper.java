@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.repository.ContactsRepository;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
@@ -48,6 +49,7 @@ public class RegistrationHelper {
 		UserProfile userProfile = new UserProfile(email, name, phone, PasswordHasher.hashPassword(password), accType);
 		UserList.addUser(email, userProfile);
 		UserRepository.appendToUsersFile(userProfile);
+		ContactsRepository.createContactsFile(userProfile);
 		return userProfile;
 	}
 }

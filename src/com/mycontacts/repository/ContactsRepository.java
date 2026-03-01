@@ -1,5 +1,102 @@
 package com.mycontacts.repository;
 
-public class ContactsRepository {
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 
+import com.mycontacts.contacts.Contact;
+import com.mycontacts.contacts.Organization;
+import com.mycontacts.helper.UserList;
+import com.mycontacts.user.UserProfile;
+
+public class ContactsRepository {
+	private static final Path rootDir = Path.of("data/contacts");
+	
+	public static void createContactsFile(UserProfile userprofile) throws IOException {
+		if(!Files.exists(rootDir)) Files.createDirectories(rootDir);
+		Path contactsFile = rootDir.resolve(userprofile.getUserId()+".txt");
+		Files.createFile(contactsFile);
+		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8)) {
+			w.write("# name  #  phone  #  email  #  type  #  tags");
+			w.newLine();
+		}
+		catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+		
+	}
+	
+	public static void contactsFileToList(UserProfile userProfile) {
+		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
+		try (BufferedReader r = Files.newBufferedReader(contactsFile, StandardCharsets.UTF_8)) {
+			String line;
+			while ((line = r.readLine()) != null) {
+				if (line.isBlank() || line.startsWith("#")) continue;
+				
+				String[] p = line.split("  #  ");
+				if (p.length < 5) continue;
+				if(p[3].equals("organization")) {
+					userProfile.addContact(new Organization(p[0], p[1], p[2], p[4]));
+				}
+				else {
+					userProfile.addContact(new Organization(p[0], p[1], p[2], p[4]));
+					
+				}
+			}
+		}
+		catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+		
+	}
+	
+	public static void addContactsToFile(UserProfile userProfile, Contact contact) throws IOException {
+		String line = String.join("  #  ", 
+				contact.getName(), 
+				contact.getPhone(), 
+				contact.getEmail(), 
+				contact.getType(), 
+				contact.getTags());
+		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
+		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8,
+				StandardOpenOption.APPEND)) {
+			w.write(line);
+			w.newLine();
+		}catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+		
+	}
+	
+	public static void rewriteContactsFile(UserProfile userProfile) throws IOException {
+		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
+		Path tmp = Files.createTempFile(contactsFile.getParent(), "contacts-", ".tmp");
+		try (BufferedWriter w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
+			w.write("# name  #  phone  #  email  #  type  #  tags");
+			w.newLine();
+			for (Contact contact: userProfile.getContacts()) {
+				if (contact == null) continue;
+				String line = String.join("  #  ", 
+						contact.getName(), 
+						contact.getPhone(), 
+						contact.getEmail(), 
+						contact.getType(), 
+						contact.getTags());
+
+				w.write(line);
+				w.newLine();
+			}
+		}catch (Exception e){
+			System.out.println(e.getMessage());
+		}
+
+		Files.move(tmp, contactsFile,
+				StandardCopyOption.REPLACE_EXISTING,
+				StandardCopyOption.ATOMIC_MOVE);
+	}
 }

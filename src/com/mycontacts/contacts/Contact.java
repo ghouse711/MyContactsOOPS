@@ -11,6 +11,7 @@ public interface Contact {
 	public String getEmail();
 	public String getName();
 	public String getType();
+	public String getTags();
 	
 	public String toString();
 	

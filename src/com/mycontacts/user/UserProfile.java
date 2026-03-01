@@ -18,7 +18,8 @@ public class UserProfile{
 	private String passwordHash;
 	private String accType;
 	private String userId;
-	private ArrayList<Contact> contactList; // Added to store contacts
+	private ArrayList<Contact> contactList; // Added to store contact
+	
 
 	public UserProfile(String email, String name, String phone, String passwordHash, String accType) {
 
@@ -84,6 +85,10 @@ public class UserProfile{
 			res += "\n";
 		}
 		return res;
+	}
+	
+	public ArrayList<Contact> getContacts(){
+		return contactList;
 	}
 
 	public void addContact(Contact contact) {

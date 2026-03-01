@@ -8,6 +8,7 @@ import com.mycontacts.contacts.Organization;
 import com.mycontacts.contacts.Person;
 import com.mycontacts.exceptions.InvalidContactFieldException;
 import com.mycontacts.exceptions.InvalidContactIndexException;
+import com.mycontacts.repository.ContactsRepository;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
@@ -126,15 +127,16 @@ public class PostLoginHelper {
 		}
 	}
 
-	public static void contactsOperator(UserProfile userProfile, Scanner sc) throws InvalidContactIndexException, InvalidContactFieldException {
+	public static void contactsOperator(UserProfile userProfile, Scanner sc) throws InvalidContactIndexException, InvalidContactFieldException, IOException {
 		System.out.println();
 		while (true) {
 			System.out.println("Choose a number to proceed further\n" 
 					+ "1. View Contacts\n"
 					+ "2. Add Contact\n"
 					+ "3. Delete Contact\n"
-					+ "4. Modify Contact\n" 
-					+ "3. Back");
+					+ "4. Modify Contact\n"
+					+ "5. Export Contacts\n" 
+					+ "6. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
 				userProfile.displayContacts();
@@ -150,10 +152,13 @@ public class PostLoginHelper {
 				String type = sc.nextLine().toLowerCase();
 				if(type.equals("organization")) {
 					userProfile.addContact(new Organization(name, phone, email));
+					ContactsRepository.addContactsToFile(userProfile, new Organization(name, phone, email));
 				}
 				else {
 					userProfile.addContact(new Person(name, phone, email));
+					ContactsRepository.addContactsToFile(userProfile, new Person(name, phone, email));
 				}
+				System.out.println("Contact added successfully");
 
 			} 
 			else if(thirdChoice.equals("3")) {
@@ -161,6 +166,7 @@ public class PostLoginHelper {
 				System.out.println("Choose  contact (number): ");
 				int idx = sc.nextInt() -1;
 				userProfile.deleteContact(idx);
+				ContactsRepository.rewriteContactsFile(userProfile);
 				
 			}
 			else if(thirdChoice.equals("4")) {
@@ -177,7 +183,12 @@ public class PostLoginHelper {
 				String value = sc.nextLine();
 
 				userProfile.modifyContact(idx, field, value);
+				ContactsRepository.rewriteContactsFile(userProfile);
 
+			}
+			else if(thirdChoice.equals("5")) {
+				System.out.println("You can find your contacts file in\n"
+						+ "src/data/contacts/"+userProfile.getUserId()+".txt");
 			}
 			else break;
 		}
