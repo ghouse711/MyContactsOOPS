@@ -1,6 +1,8 @@
 package com.mycontacts.main;
 import java.util.*;
 
+import com.mycontacts.exceptions.InvalidContactFieldException;
+import com.mycontacts.exceptions.InvalidContactIndexException;
 import com.mycontacts.helper.LoginHelper;
 import com.mycontacts.helper.PostLoginHelper;
 import com.mycontacts.helper.RegistrationHelper;
@@ -13,26 +15,25 @@ import java.io.*;
  * MyContactsApp
  * Main entry point. Handles the interactive menu loop and managing user sessions.
  * 
- * Description: User creates an account with email, password, and profile information.
- * OOP Concepts: User class with encapsulation (private fields), validation logic, password hashing
- * Description: User logs in with credentials to access their contact list.
- * OOP Concepts: Authentication interface, concrete implementations (BasicAuth, OAuth), polymorphism
- * Description: User updates profile information, changes password, or manages preferences.
- * OOP Concepts: User class with setter methods, validation encapsulated in methods
- * Description: User adds a new contact with name, phone numbers, email addresses, and optional fields.
- * OOP Concepts: Contact class hierarchy (Person, Organization), composition (Contact has PhoneNumber, Email objects)
- * Description: User views complete information of a specific contact.
- * OOP Concepts: Getter methods, toString() override for display formatting
- * OOP Concepts: Setter methods with validation, copy constructor for creating modified versions
- * Design Patterns: Command Pattern for undo/redo functionality, Memento Pattern for state preservation
- * 
+ * User creates an account with email, password, and profile information.
+ * User class with encapsulation (private fields), validation logic, password hashing
+ * User logs in with credentials to access their contact list.
+ * Authentication interface, concrete implementations (BasicAuth, OAuth), polymorphism
+ * User updates profile information, changes password, or manages preferences.
+ * User class with setter methods, validation encapsulated in methods
+ * User adds a new contact with name, phone numbers, email addresses, and optional fields.
+ * Contact class hierarchy (Person, Organization), composition (Contact has PhoneNumber, Email objects)
+ * User views complete information of a specific contact.
+ * Getter methods, toString() override for display formatting
+ * Setter methods with validation, copy constructor for creating modified versions
+ * User can now remove contacts
  * @author Developer
- * @version 6.0
+ * @version 7.0
  */
 
 
 public class Main {
-	public static void main(String args[]) throws IOException {
+	public static void main(String args[]) throws IOException, InvalidContactIndexException, InvalidContactFieldException {
 		Scanner sc = new Scanner(System.in);
 		
 		System.out.println("============================");

@@ -6,6 +6,8 @@ import java.util.Scanner;
 import com.mycontacts.auth.PasswordHasher;
 import com.mycontacts.contacts.Organization;
 import com.mycontacts.contacts.Person;
+import com.mycontacts.exceptions.InvalidContactFieldException;
+import com.mycontacts.exceptions.InvalidContactIndexException;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.AccountValidator;
@@ -16,9 +18,9 @@ import com.mycontacts.validation.PhoneValidator;
 // Handles application flow for logged in users
 
 public class PostLoginHelper {
-	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) throws IOException {
+	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) throws IOException, InvalidContactIndexException, InvalidContactFieldException {
 		System.out.println();
-		
+
 		while(true) {
 			System.out.println("Choose a number to proceed further\n"
 					+ "1. Manage Profile\n"
@@ -27,18 +29,18 @@ public class PostLoginHelper {
 			String secondChoice = sc.nextLine();
 			if(secondChoice.equals("1")) {
 				profileOperator(userProfile, sc);
-				
+
 			}
 			else if(secondChoice.equals("2")) {
 				contactsOperator(userProfile, sc);
-				
+
 			}
 			else break;
-	
+
 		}
-		
+
 	}
-	
+
 	public static void profileOperator(UserProfile userProfile, Scanner sc) throws IOException {
 		while (true) {
 			System.out.println();
@@ -58,7 +60,7 @@ public class PostLoginHelper {
 						+ "5. Password\n"
 						+ "6. Back");
 				String fourthChoice = sc.nextLine();
-				
+
 				if(fourthChoice.equals("1")) {
 					System.out.println("Enter the new name: ");
 					String newName = sc.nextLine();
@@ -80,7 +82,7 @@ public class PostLoginHelper {
 					else {
 						System.out.println("Invalid Email");
 					}
-					
+
 				}
 				else if(fourthChoice.equals("3")) {
 					System.out.println("Enter the new phone number: ");
@@ -115,16 +117,16 @@ public class PostLoginHelper {
 					else {
 						System.out.println("Password length must be of minimum 8 characters");
 					}
-					
+
 				}
-				
-				
+
+
 			} 
 			else break;
 		}
 	}
-	
-	public static void contactsOperator(UserProfile userProfile, Scanner sc) {
+
+	public static void contactsOperator(UserProfile userProfile, Scanner sc) throws InvalidContactIndexException, InvalidContactFieldException {
 		System.out.println();
 		while (true) {
 			System.out.println("Choose a number to proceed further\n" 
@@ -152,8 +154,15 @@ public class PostLoginHelper {
 				else {
 					userProfile.addContact(new Person(name, phone, email));
 				}
-				
+
 			} 
+			else if(thirdChoice.equals("3")) {
+				userProfile.displayContacts();
+				System.out.println("Choose  contact (number): ");
+				int idx = sc.nextInt() -1;
+				userProfile.deleteContact(idx);
+				
+			}
 			else if(thirdChoice.equals("4")) {
 				userProfile.displayContacts();
 				System.out.println("Choose a contact (number): ");
@@ -166,12 +175,12 @@ public class PostLoginHelper {
 				sc.nextLine();
 				System.out.println("Enter the new value: ");
 				String value = sc.nextLine();
-				if(field<4 && field >0) {
-					userProfile.modifyContact(idx, field, value);
-				}
+
+				userProfile.modifyContact(idx, field, value);
+
 			}
 			else break;
 		}
-		
+
 	}
 }
