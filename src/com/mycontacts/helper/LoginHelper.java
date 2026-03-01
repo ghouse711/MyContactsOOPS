@@ -3,13 +3,14 @@ package com.mycontacts.helper;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.repository.ContactsRepository;
 import com.mycontacts.user.UserProfile;
 
 // Handles user login flow
 
 public class LoginHelper {
-	public static UserProfile handleLogin(Scanner sc) {
+	public static Wrapper handleLogin(Scanner sc) {
 		System.out.println();
 		
 		System.out.println("Enter your email: ");
@@ -20,8 +21,9 @@ public class LoginHelper {
 		
 		UserProfile userProfile = UserList.checkAndGetUser(email, PasswordHasher.hashPassword(password));
 		if(userProfile == null) System.out.println("Check credentials");
-		ContactsRepository.contactsFileToList(userProfile);
-		return userProfile;
+		ContactOperations contactOperations = new ContactOperations(userProfile);
+		ContactsRepository.contactsFileToList(userProfile, contactOperations);
+		return new Wrapper(userProfile, contactOperations);
 		
 		
 		

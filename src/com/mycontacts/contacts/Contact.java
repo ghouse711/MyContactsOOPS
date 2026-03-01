@@ -12,6 +12,7 @@ public interface Contact {
 	public String getName();
 	public String getType();
 	public String getTags();
+	public boolean checkTag(String teg);
 	
 	public String toString();
 	

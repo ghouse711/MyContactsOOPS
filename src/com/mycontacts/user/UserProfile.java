@@ -72,79 +72,15 @@ public class UserProfile{
 				+ "Phone: " + phone + "\n"
 				+ "Account Type: " + accType + "\n";
 	}
-	public void displayContacts() {
-		System.out.println(contactsToString());
 
-	}
-	public String contactsToString() {
-		String res = "";
-		int num = 0;
-		for(Contact con: contactList) {
-			res += "(" + (num+1) +")\n";
-			res += con.toString();
-			res += "\n";
-		}
-		return res;
-	}
 	
 	public ArrayList<Contact> getContacts(){
 		return contactList;
 	}
 
-	public void addContact(Contact contact) {
-		contactList.add(contact);
-	}
-
-	public void modifyContact(int idx, int field, String value) throws InvalidContactIndexException, InvalidContactFieldException {
-
-		try {
-			if (idx < 0 || idx >= contactList.size()) {
-				throw new InvalidContactIndexException(idx);
-			}
-
-			// field: 0=name, 1=phone, 2=email (since you subtract 1 at input time)
-			if (field < 0 || field > 2) {
-				throw new InvalidContactFieldException(field);
-			}
 
 
-			if (field == 1) { // phone
-				if (!PhoneValidator.checkPhone(value)) {
-					throw new IllegalArgumentException("Phone number format is invalid.");
-				}
-			} else if (field == 2) { // email
-				if (!EmailValidator.checkEmail(value)) {
-					throw new IllegalArgumentException("Email format is invalid.");
-				}
-			}
 
-			if (field == 0) {
-				contactList.get(idx).setName(value);
-			} else if (field == 1) {
-				contactList.get(idx).setPhone(value);
-			} else {
-				contactList.get(idx).setEmail(value);
-			}
-
-			System.out.println("Contact modified successfully!!");
-		} catch (InvalidContactIndexException e) {
-			System.out.println(e.getMessage());
-		} catch (InvalidContactFieldException e) {
-			System.out.println(e.getMessage());
-		}
-
-	}
-
-	public void deleteContact(int idx) throws InvalidContactIndexException {
-		try {
-			if (idx < 0 || idx >= contactList.size()) {
-				throw new InvalidContactIndexException(idx);
-			}
-			contactList.remove(idx);
-
-			System.out.println("Contact deleted successfully!!");
-		} catch (InvalidContactIndexException e) {
-			System.out.println(e.getMessage());
-		}
-	}
+	
+	
 }

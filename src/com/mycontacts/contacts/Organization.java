@@ -70,6 +70,10 @@ public class Organization implements Contact{
 	    if (tags == null || tags.isEmpty()) return "";
 	    return String.join(",", tags);
 	}
+	@Override
+	public boolean checkTag(String teg) {
+		return tags.contains(teg);
+	}
 
 
 

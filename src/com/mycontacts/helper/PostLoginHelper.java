@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import com.mycontacts.auth.PasswordHasher;
+import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.contacts.Organization;
 import com.mycontacts.contacts.Person;
 import com.mycontacts.exceptions.InvalidContactFieldException;
@@ -19,7 +20,7 @@ import com.mycontacts.validation.PhoneValidator;
 // Handles application flow for logged in users
 
 public class PostLoginHelper {
-	public static void handleLoggedInUser(UserProfile userProfile, Scanner sc) throws IOException, InvalidContactIndexException, InvalidContactFieldException {
+	public static void handleLoggedInUser(UserProfile userProfile, ContactOperations contactOperations, Scanner sc) throws IOException, InvalidContactIndexException, InvalidContactFieldException {
 		System.out.println();
 
 		while(true) {
@@ -33,7 +34,7 @@ public class PostLoginHelper {
 
 			}
 			else if(secondChoice.equals("2")) {
-				contactsOperator(userProfile, sc);
+				contactsOperator(userProfile, contactOperations, sc);
 
 			}
 			else break;
@@ -127,7 +128,7 @@ public class PostLoginHelper {
 		}
 	}
 
-	public static void contactsOperator(UserProfile userProfile, Scanner sc) throws InvalidContactIndexException, InvalidContactFieldException, IOException {
+	public static void contactsOperator(UserProfile userProfile, ContactOperations contactOperations, Scanner sc) throws InvalidContactIndexException, InvalidContactFieldException, IOException {
 		System.out.println();
 		while (true) {
 			System.out.println("Choose a number to proceed further\n" 
@@ -135,11 +136,12 @@ public class PostLoginHelper {
 					+ "2. Add Contact\n"
 					+ "3. Delete Contact\n"
 					+ "4. Modify Contact\n"
-					+ "5. Export Contacts\n" 
-					+ "6. Back");
+					+ "5. Export Contacts\n"
+					+ "6. Search Contacts\n" 
+					+ "7. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
-				userProfile.displayContacts();
+				contactOperations.displayContacts();
 			} 
 			else if (thirdChoice.equals("2")) {
 				System.out.println("Enter the name of the new Contact: ");
@@ -151,26 +153,27 @@ public class PostLoginHelper {
 				System.out.println("Enter the type of the new Contact: ");
 				String type = sc.nextLine().toLowerCase();
 				if(type.equals("organization")) {
-					userProfile.addContact(new Organization(name, phone, email));
+					
+					contactOperations.addContact(new Organization(name, phone, email));
 					ContactsRepository.addContactsToFile(userProfile, new Organization(name, phone, email));
 				}
 				else {
-					userProfile.addContact(new Person(name, phone, email));
+					contactOperations.addContact(new Person(name, phone, email));
 					ContactsRepository.addContactsToFile(userProfile, new Person(name, phone, email));
 				}
 				System.out.println("Contact added successfully");
 
 			} 
 			else if(thirdChoice.equals("3")) {
-				userProfile.displayContacts();
+				contactOperations.displayContacts();
 				System.out.println("Choose  contact (number): ");
 				int idx = sc.nextInt() -1;
-				userProfile.deleteContact(idx);
+				contactOperations.deleteContact(idx);
 				ContactsRepository.rewriteContactsFile(userProfile);
 				
 			}
 			else if(thirdChoice.equals("4")) {
-				userProfile.displayContacts();
+				contactOperations.displayContacts();
 				System.out.println("Choose a contact (number): ");
 				int idx = sc.nextInt() -1;
 				System.out.println("Choose a field to modify: \n"
@@ -182,7 +185,7 @@ public class PostLoginHelper {
 				System.out.println("Enter the new value: ");
 				String value = sc.nextLine();
 
-				userProfile.modifyContact(idx, field, value);
+				contactOperations.modifyContact(idx, field, value);
 				ContactsRepository.rewriteContactsFile(userProfile);
 
 			}
@@ -190,8 +193,23 @@ public class PostLoginHelper {
 				System.out.println("You can find your contacts file in\n"
 						+ "src/data/contacts/"+userProfile.getUserId()+".txt");
 			}
+			else if(thirdChoice.equals("6")) {
+				System.out.println("Choose a field to search with: \n"
+						+ "1. Name\n"
+						+ "2. Phone\n"
+						+ "3. Email\n"
+						+ "4. Tag");
+				int field = sc.nextInt() -1;
+				System.out.println("Enter the value to search with: \n");
+				sc.nextLine();
+				String value = sc.nextLine();
+				System.out.println("Fetched Contacts: ");
+				System.out.println(contactOperations.searchContacts(field, value));
+				
+			}
 			else break;
 		}
 
 	}
+
 }

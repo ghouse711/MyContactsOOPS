@@ -1,11 +1,13 @@
 package com.mycontacts.main;
 import java.util.*;
 
+import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.exceptions.InvalidContactFieldException;
 import com.mycontacts.exceptions.InvalidContactIndexException;
 import com.mycontacts.helper.LoginHelper;
 import com.mycontacts.helper.PostLoginHelper;
 import com.mycontacts.helper.RegistrationHelper;
+import com.mycontacts.helper.Wrapper;
 import com.mycontacts.repository.UserRepository;
 import com.mycontacts.user.UserProfile;
 
@@ -28,9 +30,11 @@ import java.io.*;
  * Setter methods with validation, copy constructor for creating modified versions
  * User can now remove contacts
  * User can perform operations on multiple contacts (delete, tag, export).
+ * User can search contacts by name, phone, email, or tags.
+ * SearchCriteria interface to help the same
  * 
  * @author Developer
- * @version 8.0
+ * @version 9.0
  */
 
 
@@ -63,10 +67,12 @@ public class Main {
 			}
 			
 			else if(firstChoice.equals("2")) {
-				UserProfile userProfile = LoginHelper.handleLogin(sc);
+				Wrapper res = LoginHelper.handleLogin(sc);
+				UserProfile userProfile = res.userProfile;
+				ContactOperations contactOperations = res.contactOperations;
 				if(userProfile == null) continue;
 				System.out.println("Logged in successfully");
-				PostLoginHelper.handleLoggedInUser(userProfile, sc);
+				PostLoginHelper.handleLoggedInUser(userProfile, contactOperations, sc);
 				
 			}
 			

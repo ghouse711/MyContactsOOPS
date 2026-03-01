@@ -10,6 +10,7 @@ import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 
 import com.mycontacts.contacts.Contact;
+import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.contacts.Organization;
 import com.mycontacts.helper.UserList;
 import com.mycontacts.user.UserProfile;
@@ -31,7 +32,7 @@ public class ContactsRepository {
 		
 	}
 	
-	public static void contactsFileToList(UserProfile userProfile) {
+	public static void contactsFileToList(UserProfile userProfile, ContactOperations contactOperations) {
 		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
 		try (BufferedReader r = Files.newBufferedReader(contactsFile, StandardCharsets.UTF_8)) {
 			String line;
@@ -41,10 +42,10 @@ public class ContactsRepository {
 				String[] p = line.split("  #  ");
 				if (p.length < 5) continue;
 				if(p[3].equals("organization")) {
-					userProfile.addContact(new Organization(p[0], p[1], p[2], p[4]));
+					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4]));
 				}
 				else {
-					userProfile.addContact(new Organization(p[0], p[1], p[2], p[4]));
+					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4]));
 					
 				}
 			}
