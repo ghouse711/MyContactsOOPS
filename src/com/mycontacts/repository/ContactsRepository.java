@@ -12,7 +12,6 @@ import java.nio.file.StandardOpenOption;
 import com.mycontacts.contacts.Contact;
 import com.mycontacts.contacts.ContactOperations;
 import com.mycontacts.contacts.Organization;
-import com.mycontacts.helper.UserList;
 import com.mycontacts.user.UserProfile;
 
 public class ContactsRepository {
@@ -23,7 +22,7 @@ public class ContactsRepository {
 		Path contactsFile = rootDir.resolve(userprofile.getUserId()+".txt");
 		Files.createFile(contactsFile);
 		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8)) {
-			w.write("# name  #  phone  #  email  #  type  #  tags");
+			w.write("# name  #  phone  #  email  #  type  #  tags # date added");
 			w.newLine();
 		}
 		catch (Exception e){
@@ -42,10 +41,10 @@ public class ContactsRepository {
 				String[] p = line.split("  #  ");
 				if (p.length < 5) continue;
 				if(p[3].equals("organization")) {
-					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4]));
+					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5]));
 				}
 				else {
-					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4]));
+					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5]));
 					
 				}
 			}
@@ -62,7 +61,8 @@ public class ContactsRepository {
 				contact.getPhone(), 
 				contact.getEmail(), 
 				contact.getType(), 
-				contact.getTags());
+				contact.getTags(),
+				contact.getDate());
 		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
 		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8,
 				StandardOpenOption.APPEND)) {
@@ -78,7 +78,7 @@ public class ContactsRepository {
 		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
 		Path tmp = Files.createTempFile(contactsFile.getParent(), "contacts-", ".tmp");
 		try (BufferedWriter w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
-			w.write("# name  #  phone  #  email  #  type  #  tags");
+			w.write("# name  #  phone  #  email  #  type  #  tags # date added");
 			w.newLine();
 			for (Contact contact: userProfile.getContacts()) {
 				if (contact == null) continue;
@@ -87,7 +87,8 @@ public class ContactsRepository {
 						contact.getPhone(), 
 						contact.getEmail(), 
 						contact.getType(), 
-						contact.getTags());
+						contact.getTags(),
+						contact.getDate());
 
 				w.write(line);
 				w.newLine();

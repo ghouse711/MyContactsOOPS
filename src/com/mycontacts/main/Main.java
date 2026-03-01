@@ -32,9 +32,10 @@ import java.io.*;
  * User can perform operations on multiple contacts (delete, tag, export).
  * User can search contacts by name, phone, email, or tags.
  * SearchCriteria interface to help the same
+ * User can apply multiple filters (by tag, date added etc..)
  * 
  * @author Developer
- * @version 9.0
+ * @version 10.0
  */
 
 
@@ -68,9 +69,9 @@ public class Main {
 			
 			else if(firstChoice.equals("2")) {
 				Wrapper res = LoginHelper.handleLogin(sc);
+				if(res == null) continue;
 				UserProfile userProfile = res.userProfile;
 				ContactOperations contactOperations = res.contactOperations;
-				if(userProfile == null) continue;
 				System.out.println("Logged in successfully");
 				PostLoginHelper.handleLoggedInUser(userProfile, contactOperations, sc);
 				

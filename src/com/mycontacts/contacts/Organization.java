@@ -2,12 +2,16 @@ package com.mycontacts.contacts;
 
 import java.util.HashSet;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 // Organization contact
 
 public class Organization implements Contact{
 	private String name;
 	private String phone;
 	private String email;
+	private LocalDate dateAdded;
 	private HashSet<String> tags;
 	private static String type = "organization";
 	
@@ -18,9 +22,10 @@ public class Organization implements Contact{
 		this.email = email;
 		this.tags = new HashSet<>();
 		tags.add("organization");
+		dateAdded = LocalDate.now();
 		
 	}
-	public Organization(String name, String phone, String email, String tagg) {
+	public Organization(String name, String phone, String email, String tagg, String dateAdded) {
 		this.name = name;
 		this.phone = phone;
 		this.email = email;
@@ -29,6 +34,7 @@ public class Organization implements Contact{
 		for(String teg: tegs) {
 			tags.add(teg);
 		}
+		this.dateAdded = LocalDate.parse(dateAdded, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 	}
 	
 	public String getName() {
@@ -62,7 +68,8 @@ public class Organization implements Contact{
 				+ "Phone: " + phone + "\n"
 				+ "Email: " + email + "\n"
 				+ "Type: " + type + "\n"
-				+ "Tags: " + this.getTags()+"\n";
+				+ "Tags: " + this.getTags()+"\n"
+				+ "Date Added: " + this.getDate() + "\n"; 
 	}
 
 	@Override
@@ -73,6 +80,12 @@ public class Organization implements Contact{
 	@Override
 	public boolean checkTag(String teg) {
 		return tags.contains(teg);
+	}
+	@Override
+	public String getDate() {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		String dateStr = dateAdded.format(formatter);
+		return dateStr;
 	}
 
 

@@ -137,8 +137,10 @@ public class PostLoginHelper {
 					+ "3. Delete Contact\n"
 					+ "4. Modify Contact\n"
 					+ "5. Export Contacts\n"
-					+ "6. Search Contacts\n" 
-					+ "7. Back");
+					+ "6. Search Contacts\n"
+					+ "7. Get Contacts sorted by Date\n"
+					+ "8. Search by many filters\n" 
+					+ "9. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
 				contactOperations.displayContacts();
@@ -206,6 +208,23 @@ public class PostLoginHelper {
 				System.out.println("Fetched Contacts: ");
 				System.out.println(contactOperations.searchContacts(field, value));
 				
+			}
+			else if(thirdChoice.equals("7")) System.out.println(contactOperations.sortByDate());
+			else if(thirdChoice.equals("8")) {
+				System.out.println("Type the field value you want to add beside the fields, empty if none\n");
+				ContactWrapper value = new ContactWrapper();
+				System.out.println("Name: ");
+				value.name = sc.nextLine();
+				System.out.println("Phone: ");
+				value.phone = sc.nextLine();
+				System.out.println("Email: ");
+				value.email = sc.nextLine();
+				System.out.println("Tag: ");
+				value.tag = sc.nextLine();
+				System.out.println("Date: ");
+				value.date = sc.nextLine();
+				System.out.println("Fetched Values:\n"
+						+ contactOperations.searchByMany(value));
 			}
 			else break;
 		}

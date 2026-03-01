@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 import com.mycontacts.contacts.Contact;
-import com.mycontacts.exceptions.InvalidContactFieldException;
-import com.mycontacts.exceptions.InvalidContactIndexException;
-import com.mycontacts.validation.EmailValidator;
-import com.mycontacts.validation.PhoneValidator;
+
 
 //User Profile with email, name, phone and password
 

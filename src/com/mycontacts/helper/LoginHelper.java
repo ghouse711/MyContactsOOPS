@@ -20,7 +20,7 @@ public class LoginHelper {
 		String password = sc.nextLine();
 		
 		UserProfile userProfile = UserList.checkAndGetUser(email, PasswordHasher.hashPassword(password));
-		if(userProfile == null) System.out.println("Check credentials");
+		if(userProfile == null) {System.out.println("Check credentials"); return null;};
 		ContactOperations contactOperations = new ContactOperations(userProfile);
 		ContactsRepository.contactsFileToList(userProfile, contactOperations);
 		return new Wrapper(userProfile, contactOperations);

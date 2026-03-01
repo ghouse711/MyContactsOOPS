@@ -1,16 +1,19 @@
 package com.mycontacts.contacts;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 import com.mycontacts.exceptions.InvalidContactFieldException;
 import com.mycontacts.exceptions.InvalidContactIndexException;
+import com.mycontacts.helper.ContactWrapper;
+import com.mycontacts.search.ContactSorter;
 import com.mycontacts.search.SearchCriteria;
 import com.mycontacts.user.UserProfile;
 import com.mycontacts.validation.EmailValidator;
 import com.mycontacts.validation.PhoneValidator;
 // Handles all contact operations including searching
 
-public class ContactOperations implements SearchCriteria {
+public class ContactOperations implements SearchCriteria, ContactSorter{
 	UserProfile userProfile;
 	ArrayList<Contact> contactList;
 	public ContactOperations(UserProfile userProfile) {
@@ -134,4 +137,28 @@ public class ContactOperations implements SearchCriteria {
 			if(contact.getName().equals(value)) res+=contact.toString();
 		}
 		return res;}
+	@Override
+	public String sortByDate() {
+		contactList.sort(Comparator.comparing(Contact::getDate));
+		String res = "";
+		for(Contact contact: contactList) {
+			res += contact.toString() + "\n";
+		}
+		return res;
+		
+	}
+	@Override
+	public String searchByMany(ContactWrapper value) {
+		String res = "";
+		for(Contact contact: contactList) {
+			if(!(value.name).equals("") && !contact.getName().equals(value.name)) continue;
+			if(!(value.phone).equals("") && !contact.getPhone().equals(value.phone)) continue;
+			if(!(value.email).equals("") && !contact.getEmail().equals(value.email)) continue;
+			if(!(value.tag).equals("") && !contact.checkTag(value.tag)) continue;
+			if(!(value.date).equals("") && !contact.getDate().equals(value.date)) continue;
+			res += contact.toString() +"\n";
+		}
+		return res;
+		
+	}
 }
