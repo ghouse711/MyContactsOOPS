@@ -139,8 +139,9 @@ public class PostLoginHelper {
 					+ "5. Export Contacts\n"
 					+ "6. Search Contacts\n"
 					+ "7. Get Contacts sorted by Date\n"
-					+ "8. Search by many filters\n" 
-					+ "9. Back");
+					+ "8. Search by many filters\n"
+					+ "9. Add a new tag\n" 
+					+ "10. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
 				contactOperations.displayContacts();
@@ -225,6 +226,15 @@ public class PostLoginHelper {
 				value.date = sc.nextLine();
 				System.out.println("Fetched Values:\n"
 						+ contactOperations.searchByMany(value));
+			}
+			else if(thirdChoice.equals("9")) {
+				contactOperations.displayContacts();
+				System.out.println("Choose a contact (number): ");
+				int idx = sc.nextInt() -1;
+				System.out.println("Enter the new tag name: ");
+				String tag = sc.nextLine();
+				contactOperations.addTag(idx, tag);
+				
 			}
 			else break;
 		}

@@ -33,9 +33,10 @@ import java.io.*;
  * User can search contacts by name, phone, email, or tags.
  * SearchCriteria interface to help the same
  * User can apply multiple filters (by tag, date added etc..)
+ * User can create custom tags (Family, Work, Friends) for organizing contacts.
  * 
  * @author Developer
- * @version 10.0
+ * @version 11.0
  */
 
 
