@@ -14,6 +14,7 @@ public class Organization implements Contact{
 	private LocalDate dateAdded;
 	private HashSet<String> tags;
 	private static String type = "organization";
+	private int frequency;
 	
 	
 	public Organization(String name, String phone, String email) {
@@ -23,9 +24,10 @@ public class Organization implements Contact{
 		this.tags = new HashSet<>();
 		tags.add("organization");
 		dateAdded = LocalDate.now();
+		frequency = 0;
 		
 	}
-	public Organization(String name, String phone, String email, String tagg, String dateAdded) {
+	public Organization(String name, String phone, String email, String tagg, String dateAdded, String frequency) {
 		this.name = name;
 		this.phone = phone;
 		this.email = email;
@@ -35,6 +37,7 @@ public class Organization implements Contact{
 			tags.add(teg);
 		}
 		this.dateAdded = LocalDate.parse(dateAdded, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+		this.frequency = Integer.parseInt(frequency);
 	}
 	
 	public String getName() {
@@ -69,7 +72,8 @@ public class Organization implements Contact{
 				+ "Email: " + email + "\n"
 				+ "Type: " + type + "\n"
 				+ "Tags: " + this.getTags()+"\n"
-				+ "Date Added: " + this.getDate() + "\n"; 
+				+ "Date Added: " + this.getDate() + "\n"
+				+ "Contact Frequency: " + this.getFrequency() + "\n";  
 	}
 
 	@Override
@@ -90,6 +94,15 @@ public class Organization implements Contact{
 	@Override
 	public void addTag(String tag) {
 		tags.add(tag);
+		
+	}
+	@Override
+	public int getFrequency() {
+		return frequency;
+	}
+	@Override
+	public void incFrequency() {
+		frequency++;
 		
 	}
 

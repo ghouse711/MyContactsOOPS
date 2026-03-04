@@ -140,8 +140,10 @@ public class PostLoginHelper {
 					+ "6. Search Contacts\n"
 					+ "7. Get Contacts sorted by Date\n"
 					+ "8. Search by many filters\n"
-					+ "9. Add a new tag\n" 
-					+ "10. Back");
+					+ "9. Add a new tag\n"
+					+ "10. Contact someone\n"
+					+ "11. Sort by contact frequency\n" 
+					+ "12. Back");
 			String thirdChoice = sc.nextLine();
 			if (thirdChoice.equals("1")) {
 				contactOperations.displayContacts();
@@ -239,6 +241,15 @@ public class PostLoginHelper {
 				System.out.println("Tag added successfully");
 				
 			}
+			else if(thirdChoice.equals("10")) {
+				contactOperations.displayContacts();
+				System.out.println("Choose a contact (number) to contact: ");
+				int idx = sc.nextInt() -1;
+				contactOperations.contactOne(idx);
+				ContactsRepository.rewriteContactsFile(userProfile);
+				
+			}
+			else if(thirdChoice.equals("11")) System.out.println(contactOperations.sortByFrequency());
 			else break;
 		}
 

@@ -172,4 +172,29 @@ public class ContactOperations implements SearchCriteria, ContactSorter{
 		}
 		
 	}
+	
+	public void contactOne(int idx) {
+		
+		try {
+			if (idx < 0 || idx >= contactList.size()) {
+				throw new InvalidContactIndexException(idx);
+			}
+			contactList.get(idx).incFrequency();
+
+			System.out.println("Contacted successfully!!");
+		} catch (InvalidContactIndexException e) {
+			System.out.println(e.getMessage());
+		}
+		
+	}
+	
+	@Override
+	public String sortByFrequency() {
+		contactList.sort(Comparator.comparing(Contact::getFrequency));
+		String res = "";
+		for(Contact contact: contactList) {
+			res+=contact.toString() + "\n";
+		}
+		return res;
+	}
 }

@@ -23,7 +23,7 @@ public class ContactsRepository {
 		Path contactsFile = rootDir.resolve(userprofile.getUserId()+".txt");
 		Files.createFile(contactsFile);
 		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8)) {
-			w.write("# name  #  phone  #  email  #  type  #  tags # date added");
+			w.write("#  name  #  phone  #  email  #  type  #  tags  #  date added  #  frequency");
 			w.newLine();
 		}
 		catch (Exception e){
@@ -42,10 +42,10 @@ public class ContactsRepository {
 				String[] p = line.split("  #  ");
 				if (p.length < 5) continue;
 				if(p[3].equals("organization")) {
-					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5]));
+					contactOperations.addContact(new Organization(p[0], p[1], p[2], p[4], p[5], p[6]));
 				}
 				else {
-					contactOperations.addContact(new Person(p[0], p[1], p[2], p[4], p[5]));
+					contactOperations.addContact(new Person(p[0], p[1], p[2], p[4], p[5], p[6]));
 					
 				}
 			}
@@ -63,7 +63,8 @@ public class ContactsRepository {
 				contact.getEmail(), 
 				contact.getType(), 
 				contact.getTags(),
-				contact.getDate());
+				contact.getDate(),
+				""+contact.getFrequency());
 		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
 		try (BufferedWriter w = Files.newBufferedWriter(contactsFile, StandardCharsets.UTF_8,
 				StandardOpenOption.APPEND)) {
@@ -79,7 +80,7 @@ public class ContactsRepository {
 		Path contactsFile = rootDir.resolve(userProfile.getUserId()+".txt");
 		Path tmp = Files.createTempFile(contactsFile.getParent(), "contacts-", ".tmp");
 		try (BufferedWriter w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
-			w.write("# name  #  phone  #  email  #  type  #  tags # date added");
+			w.write("# name  #  phone  #  email  #  type  #  tags  #  date added  #  frequency");
 			w.newLine();
 			for (Contact contact: userProfile.getContacts()) {
 				if (contact == null) continue;
@@ -89,7 +90,8 @@ public class ContactsRepository {
 						contact.getEmail(), 
 						contact.getType(), 
 						contact.getTags(),
-						contact.getDate());
+						contact.getDate(),
+						""+contact.getFrequency());
 
 				w.write(line);
 				w.newLine();

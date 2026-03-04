@@ -1,7 +1,5 @@
 package com.mycontacts.contacts;
 
-import java.time.LocalDate;
-
 // Interface for contact types
 
 public interface Contact {
@@ -15,11 +13,13 @@ public interface Contact {
 	public String getType();
 	public String getTags();
 	public boolean checkTag(String teg);
-	
+	public int getFrequency();	
 	public String getDate();
 	
 	public String toString();
 	
 	public void addTag(String tag);
+	public void incFrequency();
+	
 	
 }
