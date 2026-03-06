@@ -40,7 +40,8 @@ public class UserRepository {
 				
 				String[] p = line.split("  #  ");
 				if (p.length < 6) continue;
-				UserList.addUser(p[1], new UserProfile(p[1], p[2], p[3], p[4], p[5], p[0]));
+				UserProfile userProfile =  UserProfile.builder().name(p[2]).userId(p[0]).email(p[1]).phone(p[3]).passwordHash(p[4]).accType(p[5]).build();
+				UserList.addUser(p[1],userProfile);
 //				System.out.println(UserList.getHashMapContents().get(p[1]));
 			}
 		}

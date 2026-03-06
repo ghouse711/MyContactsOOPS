@@ -46,7 +46,7 @@ public class RegistrationHelper {
 		String accType = sc.nextLine();
 		accType = AccountValidator.validateAccount(accType);
 		
-		UserProfile userProfile = new UserProfile(email, name, phone, PasswordHasher.hashPassword(password), accType);
+		UserProfile userProfile = UserProfile.builder().email(email).phone(phone).name(name).passwordHash(password).build();
 		UserList.addUser(email, userProfile);
 		UserRepository.appendToUsersFile(userProfile);
 		ContactsRepository.createContactsFile(userProfile);
